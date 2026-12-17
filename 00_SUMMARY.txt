@@ -1,0 +1,1868 @@
+AICF V5.2 - LOCAL CHANGE REVIEW
+Modo: exportaciÃ³n de solo lectura; no modifica el repositorio.
+Repositorio: C:/ai-course-factory-v3
+HEAD: e2f7643
+Git: git version 2.53.0.windows.2
+
+=== git status --short ===
+ M .env.example
+ M .gitignore
+ M docker-compose.yml
+ M docs/P3B1-B2-POOL-GUARD-AND-REGISTRATION.md
+ M docs/P4-FREE-ONLY-APPROVAL-CONTENIDO.md
+ M download/README.md
+ D env_ejemplo
+ M eslint.config.mjs
+ M litellm-config.yaml
+ M src/app/api/bff/__tests__/bff.test.ts
+ M src/app/api/bff/_shared/auth.ts
+ M src/app/api/bff/generate-course/route.ts
+ M src/app/api/bff/improve-apply/route.ts
+ M src/app/api/course/[id]/delivery/preview/route.ts
+ M src/app/api/course/[id]/delivery/route.ts
+ M src/app/api/generate-course/__tests__/WP1-RouteGuards.child.ts
+ M src/app/api/generate-course/__tests__/WP1-RouteGuards.test.ts
+ M src/app/api/generate-course/route.ts
+ M src/app/api/improve/apply/route.ts
+ M src/app/api/improve/route.ts
+ M src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts
+ M src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts
+ M src/app/api/providers/routing/apply/route.ts
+ M src/app/page.tsx
+ M src/components/course-studio/curriculum-blueprint.tsx
+ M src/components/course-studio/generate.tsx
+ M src/components/course-studio/improve.tsx
+ M src/components/course-studio/learning-design.tsx
+ M src/components/course-studio/master-productization.tsx
+ M src/components/course-studio/sidebar.tsx
+ M src/components/course-studio/studio.tsx
+ M src/components/course-studio/types.ts
+ M src/lib/ai/AIAdapter.ts
+ M src/lib/ai/CapabilityMatcher.ts
+ M src/lib/ai/FreeOnlyRoutingGuard.ts
+ M src/lib/ai/LiteLLMAdapter.ts
+ M src/lib/ai/ProviderDefinitions.ts
+ M src/lib/ai/ProviderRegistrationService.ts
+ M src/lib/ai/ProviderRegistry.ts
+ M src/lib/ai/__tests__/F2C-AdapterRequestFailed.test.ts
+ M src/lib/ai/__tests__/F4-FreeOnlyApproval.test.ts
+ M src/lib/ai/__tests__/F41-GroqIntegration.test.ts
+ M src/lib/ai/__tests__/F46-GateC-IntentionalNull.test.ts
+ M src/lib/ai/__tests__/F46-TimeoutAlignment.test.ts
+ M src/lib/ai/__tests__/P3B1-SafeDockerExec.test.ts
+ M src/lib/ai/__tests__/P3B2-ProviderRegistration.test.ts
+ M src/lib/ai/__tests__/Phase2A-GatewayCooldownIsolation.test.ts
+ M src/lib/ai/__tests__/WP1-FreeOnlyRoutingGuard.test.ts
+ M src/lib/ai/free-only-approval.json
+ M src/lib/runtime/__tests__/RuntimeEndpoints.test.ts
+ M src/lib/runtime/course/AssetGenerator.ts
+ M src/lib/runtime/course/ContentGenerationService.ts
+ M src/lib/runtime/course/CourseArtifactRegistry.ts
+ M src/lib/runtime/course/CourseJobStore.ts
+ M src/lib/runtime/course/CourseWorker.ts
+ M src/lib/runtime/course/CurriculumPlanner.ts
+ M src/lib/runtime/course/CurriculumPlannerFailureDiagnostics.ts
+ M src/lib/runtime/course/EvaluateStructuralContract.ts
+ M src/lib/runtime/course/ExportEngine.ts
+ M src/lib/runtime/course/FilesystemCourseStore.ts
+ M src/lib/runtime/course/ImageGenerator.ts
+ M src/lib/runtime/course/LessonGenerationFailureDiagnostics.ts
+ M src/lib/runtime/course/LocalizationDerivation.ts
+ M src/lib/runtime/course/LocalizationProfile.ts
+ M src/lib/runtime/course/QualityGates.ts
+ M src/lib/runtime/course/ResearchTruncation.ts
+ M src/lib/runtime/course/StoryboardGenerator.ts
+ M src/lib/runtime/course/__tests__/5ER3-P1-FallbackIntegrity.test.ts
+ M src/lib/runtime/course/__tests__/5ER4-TransportQuotas.test.ts
+ M src/lib/runtime/course/__tests__/CourseProductionEngine.test.ts
+ M src/lib/runtime/course/__tests__/CurriculumPlannerDiagnostics.test.ts
+ M src/lib/runtime/course/__tests__/D1-Grounding.test.ts
+ M src/lib/runtime/course/__tests__/F46.3-LessonModel.test.ts
+ M src/lib/runtime/course/__tests__/Fase30-5B-PedagogicalAudit.test.ts
+ M src/lib/runtime/course/__tests__/G-Grounding.test.ts
+ M src/lib/runtime/course/__tests__/I1-Completeness.test.ts
+ M src/lib/runtime/course/__tests__/S1-Acquisition.test.ts
+ M src/lib/runtime/course/__tests__/WP21-WorkerFailClosed.child.ts
+ M src/lib/runtime/course/__tests__/WP22-FrozenProtection.test.ts
+ M src/lib/runtime/course/__tests__/fase32-fixture.ts
+ M src/lib/runtime/course/__tests__/helpers/litellmRoutingContract.ts
+ M src/lib/runtime/course/blueprint/__tests__/CourseBlueprintEngine.test.ts
+ M src/lib/runtime/course/commercial/PremiumRubric16.ts
+ M src/lib/runtime/course/commercial/__tests__/PremiumRubric16.test.ts
+ M src/lib/runtime/course/delivery/CourseInfoBuilder.ts
+ M src/lib/runtime/course/delivery/DeliveryPackageValidator.ts
+ M src/lib/runtime/course/delivery/HTML5LearnerPackageBuilder.ts
+ M src/lib/runtime/course/delivery/__tests__/HTML5LearnerPackageBuilder.test.ts
+ M src/lib/runtime/course/exporters/HTMLExporter.ts
+ M src/lib/runtime/course/generate/route.ts
+ M src/lib/runtime/course/interactions/__tests__/InteractionTaxonomy.test.ts
+ M src/lib/runtime/course/release/ReleaseAllowlist.ts
+ M src/lib/runtime/course/release/__tests__/CourseReleaseService.test.ts
+ M src/lib/runtime/course/release/__tests__/F4B10-DeliveryPreview.test.ts
+ M src/lib/runtime/course/release/__tests__/R3-ReleasesHttpApi.test.ts
+ M src/lib/runtime/course/release/__tests__/ReleaseAllowlist.test.ts
+ M src/lib/runtime/engines/InteractivePresentationEngine.ts
+ M src/lib/runtime/interfaces/ISecretsResolver.ts
+ M src/lib/runtime/locale/__tests__/CountryCatalogExtended.test.ts
+ M src/lib/runtime/media/MediaGenerator.ts
+ M src/lib/runtime/modules/workflow/secrets/SecretsResolver.ts
+ M src/lib/runtime/runtime-singleton.ts
+ M src/lib/telemetry/__tests__/F2-TFREE28-Integration.test.ts
+ M src/lib/telemetry/__tests__/F2C-RequestFailed.test.ts
+ M src/lib/telemetry/__tests__/TelemetrySink.test.ts
+ M src/lib/telemetry/__tests__/TelemetryStore.test.ts
+ M src/lib/telemetry/__tests__/fixtures/tfree28/callback_none_check.py
+ M src/lib/telemetry/__tests__/fixtures/tfree28/mock_providers.py
+ M src/lib/telemetry/types.ts
+ M upload/README.md
+?? .backups/AICF-WP4-WP7-20261201-111703/
+?? .backups/AICF_XSS_FIX_20261213_192359/
+?? .backups/F2C-REPAIR-002-preapply-20261201-193043/
+?? .backups/I1-Completeness.pre-hash-fix-20261201-135849.test.ts
+?? .backups/WP4-WP6-PORTABILITY-20261201-130944/
+?? .backups/WP6-FIX-20261201-131552/
+?? .backups/WP6-JOBS-READ-SECURITY-/
+?? .backups/WP6-RETURN-FIX-20261201-131740/
+?? .backups/wp22-reconciliado-20261124-134717/
+?? .backups/wp22-reconciliado-20261125-164502/
+?? .backups/wp22-reconciliado-20261125-181408/
+?? .backups/wp22-reconciliado-pre-revert-20261124-135020/
+?? .backups/wp22-reconciliado-pre-revert-20261125-164947/
+?? AGENTS.md
+?? FROZEN_EXCEPTION_REPORT.md
+?? INFORME_DE_ENTREGA.md
+?? MIGRATION-METADATA/
+?? NORMATIVA/
+?? README-REPAIR-SOURCE.md
+?? SHA256SUMS-EXPORT.txt
+?? agent-ctx/WP7-FRONTEND-frontend-developer.md
+?? bunfig.toml
+?? courses/
+?? docs/AICF_V5_2_FINALIZACION/
+?? docs/F4.7-FINAL-POOL.md
+?? docs/continuity/
+?? docs/implementation/
+?? download/.gitkeep
+?? download/README.txt
+?? eslint.config.mjs.backup_20261216_171307
+?? installer/
+?? litellm-config.yaml.AICF-TEMP-20261206_104032
+?? litellm-config.yaml.bak
+?? litellm-config.yaml.f4631.bak
+?? scripts/evidence/
+?? scripts/impl-a/
+?? scripts/impl-d/
+?? "skills/design/design-templates/blog-post/\303\236\303\251\303\256\303\236\303\251\303\261\303\265\302\251\303\264\303\232\303\263\302\264\302\242\302\243\303\225\303\240\302\246\303\265\302\246\303\204\303\225\302\246\303\205\303\232\303\234\302\243\303\276\303\234\303\244\303\265\302\251\303\207\302\265\302\274\303\255\303\232\303\247\303\254\303\236\302\273+.html"
+?? "skills/design/design-templates/digital-eguide/case\302\264+\303\252\302\265\303\271\303\241\303\232\303\226\303\211\303\276\303\266+\303\225\302\251\303\242\302\264+\303\234\303\265\302\242\302\243\303\225\303\264\303\274\303\232\303\270\303\245\302\264+\303\253/"
+?? "skills/design/design-templates/dot-matrix-xhs/\303\276\303\251\302\246\303\232\303\201.html"
+?? "skills/design/design-templates/project-brief/\302\265\302\251\303\240\303\236\302\277\303\207\303\225\303\246\302\277\302\265\303\250\303\221-VOL18-notebook.html"
+?? "skills/design/design-templates/waitlist-page/\303\225\302\246\303\251\303\265\302\246\303\246-waitlist.html"
+?? src/app/api/bff/__tests__/WP7-E2E.child.ts
+?? src/app/api/bff/__tests__/WP7-E2E.test.ts
+?? src/app/api/bff/_shared/auth.ts.pre-bff-session-share-20261207
+?? src/app/api/bff/curriculum-blueprint/
+?? src/app/api/bff/delivery/
+?? src/app/api/bff/improve-classify/
+?? src/app/api/bff/jobs/
+?? src/app/api/bff/learning-design/
+?? src/app/api/bff/session/
+?? src/app/api/course-styles/
+?? src/app/api/course/[id]/delivery/__tests__/
+?? src/app/api/course/[id]/delivery/_shared/
+?? src/app/api/course/[id]/delivery/short-answer/
+?? src/app/api/generate-course/__tests__/E2E-AutoModuleSelection.test.ts
+?? src/app/api/generate-course/__tests__/E2E-EvidencePreservation.test.ts
+?? src/app/api/generate-course/__tests__/E2E-OfflineDeterministic.test.ts
+?? src/app/api/generate-course/__tests__/E2E-OfflineDeterministic.test.ts.pre-repair-20261207
+?? src/app/api/generate-course/__tests__/F3-MultiCountry.child.ts
+?? src/app/api/generate-course/__tests__/F3-MultiCountry.test.ts
+?? src/app/api/generate-course/__tests__/IMPL-D-ExportGatesPostHoc.test.ts
+?? src/app/api/generate-course/__tests__/e2e/
+?? src/app/api/improve/__tests__/
+?? src/app/api/improve/_shared/
+?? src/app/api/jobs/
+?? src/app/api/providers/routing/apply/__tests__/RoutingApplyAuth.test.ts
+?? src/app/page.tsx.pre-bff-session-retry-20261207
+?? src/components/course-studio/jobs.tsx
+?? src/components/course-studio/operator-session.tsx
+?? src/instrumentation.ts
+?? src/lib/ai/LLMCallLedger.ts
+?? src/lib/ai/PaidPoolContainment.ts
+?? src/lib/ai/PrimaryModelPolicy.ts
+?? src/lib/ai/SpendAuthorization.ts
+?? src/lib/ai/SpendLedger.ts
+?? src/lib/ai/__tests__/F41-YamlNoPaidFallbacks.test.ts
+?? src/lib/ai/__tests__/F46-GateC-IntentionalNull.test.ts.pre-repair-20261207
+?? src/lib/ai/__tests__/P8-PaidPoolContainment.test.ts
+?? src/lib/ai/__tests__/WP4-SpendAuthorizationAndLedger.test.ts
+?? src/lib/ai/premium/
+?? src/lib/e2e/
+?? src/lib/runtime/course/CourseWorker.ts.pre-repair-20261207
+?? src/lib/runtime/course/ExportGatesPostHoc.ts
+?? src/lib/runtime/course/ImageGenerator.ts.pre-repair-20261207
+?? src/lib/runtime/course/QualityGates.ts.pre-repair-20261207
+?? src/lib/runtime/course/StoryboardGenerator.ts.pre-repair-20261207
+?? src/lib/runtime/course/TopicAwareAssetPostPass.ts
+?? src/lib/runtime/course/__tests__/CourseProductionEngine.test.ts.pre-repair-20261207
+?? src/lib/runtime/course/__tests__/CourseWorker-H24-StaticGuard.test.ts
+?? src/lib/runtime/course/__tests__/FilesystemCourseStore-RecursiveListing.test.ts
+?? src/lib/runtime/course/__tests__/IMPL-A-LocalizationDerivation.test.ts
+?? src/lib/runtime/course/__tests__/IMPL-D-TopicAwareAssetPostPass.test.ts
+?? src/lib/runtime/course/__tests__/ImageGenerator-LocalFailClosed.test.ts
+?? src/lib/runtime/course/__tests__/ImageGenerator-Safety.test.ts
+?? src/lib/runtime/course/__tests__/MalformedQuestionsFeedback.test.ts
+?? src/lib/runtime/course/__tests__/P3-LearnerHtml.test.ts
+?? src/lib/runtime/course/__tests__/QualityGates-ExportGates.test.ts
+?? src/lib/runtime/course/__tests__/QualityGates.test.ts
+?? src/lib/runtime/course/__tests__/StoryboardGenerator-NarrationProvenance.test.ts
+?? src/lib/runtime/course/__tests__/StoryboardGenerator.test.ts
+?? src/lib/runtime/course/__tests__/WP22-FrozenProtection.test.ts.pre-repair-20261207
+?? src/lib/runtime/course/__tests__/WP5-ChunkingAndGroupPlanning.test.ts
+?? src/lib/runtime/course/__tests__/WP6-DurableJobStore.test.ts
+?? src/lib/runtime/course/chunking/
+?? src/lib/runtime/course/commercial/PremiumDecisionReconciler.ts
+?? src/lib/runtime/course/commercial/__tests__/PremiumDecisionReconciler.test.ts
+?? src/lib/runtime/course/commercial/__tests__/PremiumRubric16.FixtureReplica.test.ts
+?? src/lib/runtime/course/commercial/__tests__/_premium16.repo-root.setup.ts
+?? src/lib/runtime/course/delivery/ComplementarySessionPdf.ts
+?? src/lib/runtime/course/delivery/ComplementarySessionPdfWorker.ts
+?? src/lib/runtime/course/delivery/CourseStyleResolver.ts
+?? src/lib/runtime/course/delivery/DeliveryPackageValidator.ts.pre-repair-20261207
+?? src/lib/runtime/course/delivery/HTML5LearnerPackageBuilder.ts.pre-repair-20261207
+?? src/lib/runtime/course/delivery/__tests__/ComplementarySessionPdf.test.ts
+?? src/lib/runtime/course/delivery/__tests__/CourseStyle.test.ts
+?? src/lib/runtime/course/delivery/__tests__/DeliveryPackageValidator.test.ts
+?? src/lib/runtime/course/delivery/__tests__/HTML5LearnerPackageBuilder-A3Cierre.test.ts
+?? src/lib/runtime/course/delivery/__tests__/HTML5LearnerPackageBuilder.test.ts.pre-repair-20261207
+?? src/lib/runtime/course/delivery/__tests__/HTML5LearnerPresentationHero.test.ts
+?? src/lib/runtime/course/exporters/ExportArtifactNaming.ts
+?? src/lib/runtime/course/exporters/__tests__/
+?? src/lib/runtime/course/journal/
+?? src/lib/runtime/course/release/__tests__/CourseReleaseService.test.ts.pre-repair-20261207
+?? src/lib/runtime/course/release/__tests__/F4B10-DeliveryPreview.test.ts.pre-repair-20261207
+?? src/lib/runtime/course/release/__tests__/R3-ReleasesHttpApi.test.ts.pre-repair-20261207
+?? src/lib/runtime/engines/InteractivePresentationEngine.ts.pre-repair-20261207
+?? src/lib/runtime/engines/__tests__/
+?? src/lib/runtime/presentation/PremiumLayoutCatalog.ts
+?? src/lib/runtime/presentation/__tests__/
+?? tsconfig.tsbuildinfo
+?? upload/.gitkeep
+?? "upload/AUDITOR+\303\254A DE CALIDAD PREMIUM.md"
+?? upload/README.txt
+?? wp1rg-child-results.json
+
+=== git diff --check ===
+ExitCode: 2
+litellm-config.yaml:56: new blank line at EOF.
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:1: trailing whitespace.
++// =============================================================================
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:2: trailing whitespace.
++// AICF V3 — P3-B1 — ROUTE-LEVEL GUARD SCENARIOS (ISOLATED CHILD PROCESS)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:3: trailing whitespace.
++// =============================================================================
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:4: trailing whitespace.
++// This is NOT a test file (bun test never collects it — no *.test.ts name).
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:5: trailing whitespace.
++// The parent test (P3B1-RoutingApplyGuard.test.ts) spawns it with `bun`.
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:6: trailing whitespace.
++//
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:7: trailing whitespace.
++// WHY a child process: same reason as R28-WriteGuard — bun's mock.module is
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:8: trailing whitespace.
++// process-global; the counter mocks of LiteLLMConfigBuilder and
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:9: trailing whitespace.
++// LiteLLMAdminClient must never leak into the shared suite.
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:10: trailing whitespace.
++//
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:11: trailing whitespace.
++// P3-B1 coverage (mandate §7-B1, explicit mapping):
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:12: trailing whitespace.
++//   B1-T1  Read operation allowed: write=false dry-run → 200, real catalog.
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:13: trailing whitespace.
++//   B1-T2  Write without authorization blocked: write=true → 409 R-28
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:14: trailing whitespace.
++//          (byte-identical contract), zero side effects.
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:15: trailing whitespace.
++//   B1-T3  write=false does NOT authorize a writing op: syncViaAdminApi=true
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:16: trailing whitespace.
++//          with write=false → 409 ROUTING_SYNC_BLOCKED_R28, zero admin calls.
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:17: trailing whitespace.
++//   B1-T4  recreate does not bypass the guard: no token → 403
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:18: trailing whitespace.
++//          POOL_MUTATION_AUTH_NOT_CONFIGURED; wrong token → 403
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:19: trailing whitespace.
++//          POOL_MUTATION_UNAUTHORIZED; docker never invoked.
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:20: trailing whitespace.
++//   B1-T5  syncViaAdminApi does not bypass the guard even with a VALID
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:21: trailing whitespace.
++//          token (R-28 builder-divergence layer applies to the proxy DB).
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:22: trailing whitespace.
++//   B1-T6  Unauthorized access rejected BEFORE side effects: with zero
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:23: trailing whitespace.
++//          providers configured the guard (not the 400 provider gate)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:24: trailing whitespace.
++//          answers; counters stay at zero.
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:25: trailing whitespace.
++//   B1-T7  Errors identify the cause WITHOUT revealing secrets: none of the
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:26: trailing whitespace.
++//          error bodies contain the test token or the app key value.
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:27: trailing whitespace.
++//   B1-T8  R-28 keeps its protections: write=true with a VALID mutation
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:28: trailing whitespace.
++//          token AND auth headers is STILL 409 ROUTING_CONFIG_WRITE_BLOCKED_R28.
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:29: trailing whitespace.
++//   B1-T9  Authorized recreate works: valid token → 200 + healthy (mocked).
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:30: trailing whitespace.
++//   GLOBAL zero fetch / yaml byte-identical / no backups.
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:31: trailing whitespace.
++//
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:32: trailing whitespace.
++// Hermetic (US$0): fetch stubbed and counted; admin client and write/recreate
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:33: trailing whitespace.
++// functions mocked; the REAL repo litellm-config.yaml is snapshotted.
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:34: trailing whitespace.
++// =============================================================================
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:35: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:36: trailing whitespace.
++import { mock } from 'bun:test'
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:37: trailing whitespace.
++import * as fs from 'node:fs'
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:38: trailing whitespace.
++import * as path from 'node:path'
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:39: trailing whitespace.
++import { NextRequest } from 'next/server'
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:40: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:41: trailing whitespace.
++const RESULTS_PATH = process.env.P3B1_CHILD_RESULTS ?? '/tmp/p3b1-child-results.json'
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:42: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:43: trailing whitespace.
++let writeYamlCalls = 0
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:44: trailing whitespace.
++let recreateCalls = 0
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:45: trailing whitespace.
++let adminClientConstructions = 0
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:46: trailing whitespace.
++let adminSyncCalls = 0
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:47: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:48: trailing whitespace.
++const realBuilder = await import('@/lib/ai/LiteLLMConfigBuilder')
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:49: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:50: trailing whitespace.
++mock.module('@/lib/ai/LiteLLMConfigBuilder', () => ({
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:51: trailing whitespace.
++  ...realBuilder,
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:52: trailing whitespace.
++  writeRoutingYamlToDisk: async (yamlContent: string, yamlPath?: string) => {
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:53: trailing whitespace.
++    writeYamlCalls += 1
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:54: trailing whitespace.
++    return { written: yamlPath ?? 'litellm-config.yaml', backup: null }
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:55: trailing whitespace.
++  },
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:56: trailing whitespace.
++  recreateLiteLLMContainer: async () => {
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:57: trailing whitespace.
++    recreateCalls += 1
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:58: trailing whitespace.
++    return { stdout: '', healthy: true }
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:59: trailing whitespace.
++  },
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:60: trailing whitespace.
++}))
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:61: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:62: trailing whitespace.
++mock.module('@/lib/ai/LiteLLMAdminClient', () => {
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:63: trailing whitespace.
++  class LiteLLMAdminClientMock {
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:64: trailing whitespace.
++    constructor() { adminClientConstructions += 1 }
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:65: trailing whitespace.
++    async listDeployments() { return [] }
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:66: trailing whitespace.
++    async addDeployment() { return { success: true } }
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:67: trailing whitespace.
++    async deleteDeployment() { return { success: true } }
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:68: trailing whitespace.
++    async syncDeployments() {
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:69: trailing whitespace.
++      adminSyncCalls += 1
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:70: trailing whitespace.
++      return { added: [], removed: [], unchanged: 0 }
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:71: trailing whitespace.
++    }
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:72: trailing whitespace.
++  }
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:73: trailing whitespace.
++  return {
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:74: trailing whitespace.
++    LiteLLMAdminClient: LiteLLMAdminClientMock,
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:75: trailing whitespace.
++    getLiteLLMAdminClient: () => {
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:76: trailing whitespace.
++      adminClientConstructions += 1
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:77: trailing whitespace.
++      return new LiteLLMAdminClientMock()
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:78: trailing whitespace.
++    },
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:79: trailing whitespace.
++  }
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:80: trailing whitespace.
++})
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:81: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:82: trailing whitespace.
++const route = await import('@/app/api/providers/routing/apply/route')
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:83: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:84: trailing whitespace.
++interface Verdict { scenario: string; ok: boolean; error?: string; details?: unknown }
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:85: trailing whitespace.
++function check(v: Verdict[], scenario: string, name: string, cond: boolean, detail?: unknown) {
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:86: trailing whitespace.
++  if (!cond) v.push({ scenario, ok: false, error: `assertion failed: ${name}`, details: detail })
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:87: trailing whitespace.
++}
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:88: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:89: trailing whitespace.
++const { PROVIDER_DEFINITIONS } = await import('@/lib/ai/ProviderDefinitions')
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:90: trailing whitespace.
++const ALL_PROVIDER_ENV_KEYS = Array.from(new Set(PROVIDER_DEFINITIONS.flatMap(d => d.credentialEnvVars)))
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:91: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:92: trailing whitespace.
++const TEST_TOKEN = 'p3b1-route-test-token-a51f'
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:93: trailing whitespace.
++const TEST_APP_KEY = 'p3b1-route-app-key'
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:94: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:95: trailing whitespace.
++function setConfiguredProviders(configured: boolean) {
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:96: trailing whitespace.
++  for (const key of ALL_PROVIDER_ENV_KEYS) delete process.env[key]
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:97: trailing whitespace.
++  if (configured) process.env.GROQ_API_KEY = 'p3b1-groq-test-key'
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:98: trailing whitespace.
++  process.env.LITELLM_BASE_URL = 'http://litellm-p3b1-route.test'
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:99: trailing whitespace.
++  // FASE D (§6.1): la ruta exige autorización HTTP fail-closed para TODA solicitud.
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:101: trailing whitespace.
++  process.env.LITELLM_API_KEY = TEST_APP_KEY
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:102: trailing whitespace.
++  delete process.env.AICF_POOL_MUTATION_AUTH
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:103: trailing whitespace.
++}
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:104: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:105: trailing whitespace.
++async function post(body: unknown, headers?: Record<string, string>): Promise<{ status: number; body: Record<string, unknown> }> {
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:106: trailing whitespace.
++  const req = new NextRequest('http://localhost:3000/api/providers/routing/apply', {
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:107: trailing whitespace.
++    method: 'POST',
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:108: trailing whitespace.
++    headers: { 'content-type': 'application/json', 'x-aicf-generation-auth': process.env.AICF_GENERATION_AUTH, ...(headers ?? {}) },
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:109: trailing whitespace.
++    body: JSON.stringify(body),
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:110: trailing whitespace.
++  })
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:111: trailing whitespace.
++  const res = await route.POST(req)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:112: trailing whitespace.
++  const json = (await res.json()) as Record<string, unknown>
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:113: trailing whitespace.
++  return { status: res.status, body: json }
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:114: trailing whitespace.
++}
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:115: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:116: trailing whitespace.
++const fetchCalls: { count: number; urls: string[] } = { count: 0, urls: [] }
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:117: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:118: trailing whitespace.
++interface Counters { write: number; recreate: number; adminCtor: number; adminSync: number; fetch: number }
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:119: trailing whitespace.
++function counters(): Counters {
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:120: trailing whitespace.
++  return { write: writeYamlCalls, recreate: recreateCalls, adminCtor: adminClientConstructions, adminSync: adminSyncCalls, fetch: fetchCalls.count }
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:121: trailing whitespace.
++}
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:122: trailing whitespace.
++function assertZeroSideEffects(v: Verdict[], scenario: string, before: Counters) {
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:123: trailing whitespace.
++  const now = counters()
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:124: trailing whitespace.
++  check(v, scenario, 'writeRoutingYamlToDisk NO invocada', now.write - before.write === 0, { before: before.write, after: now.write })
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:125: trailing whitespace.
++  check(v, scenario, 'recreateLiteLLMContainer NO invocada', now.recreate - before.recreate === 0, { before: before.recreate, after: now.recreate })
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:126: trailing whitespace.
++  check(v, scenario, 'LiteLLMAdminClient NO construido', now.adminCtor - before.adminCtor === 0, { before: before.adminCtor, after: now.adminCtor })
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:127: trailing whitespace.
++  check(v, scenario, 'syncDeployments NO invocado', now.adminSync - before.adminSync === 0, { before: before.adminSync, after: now.adminSync })
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:128: trailing whitespace.
++  check(v, scenario, 'fetch global en CERO', now.fetch - before.fetch === 0, { before: before.fetch, after: now.fetch })
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:129: trailing whitespace.
++}
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:130: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:131: trailing whitespace.
++const SECRET_MARKERS = [TEST_TOKEN, TEST_APP_KEY, 'p3b1-groq-test-key']
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:132: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:133: trailing whitespace.
++function assertNoSecrets(v: Verdict[], scenario: string, body: Record<string, unknown>) {
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:134: trailing whitespace.
++  const text = JSON.stringify(body)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:135: trailing whitespace.
++  for (const marker of SECRET_MARKERS) {
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:136: trailing whitespace.
++    check(v, scenario, `el cuerpo de error NO contiene el secreto "${marker.slice(0, 12)}…"`, !text.includes(marker), text.slice(0, 400))
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:137: trailing whitespace.
++  }
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:138: trailing whitespace.
++}
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:139: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:140: trailing whitespace.
++async function main() {
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:141: trailing whitespace.
++  const verdicts: Verdict[] = []
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:142: trailing whitespace.
++  const expectedScenarioIds = [
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:143: trailing whitespace.
++    'B1-T1-read-allowed-dry-run',
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:144: trailing whitespace.
++    'B1-T2-write-blocked-409-R28',
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:145: trailing whitespace.
++    'B1-T3-write-false-does-not-authorize-sync',
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:146: trailing whitespace.
++    'B1-T4-recreate-guarded-no-token-and-wrong-token',
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:147: trailing whitespace.
++    'B1-T5-sync-blocked-even-with-valid-token',
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:148: trailing whitespace.
++    'B1-T6-guard-precedes-provider-gate',
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:149: trailing whitespace.
++    'B1-T7-errors-identify-cause-without-secrets',
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:150: trailing whitespace.
++    'B1-T8-R28-write-still-blocked-with-valid-token',
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:151: trailing whitespace.
++    'B1-T9-authorized-recreate-executes',
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:152: trailing whitespace.
++    'GLOBAL-zero-side-effects-and-yaml-intact',
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:153: trailing whitespace.
++  ]
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:154: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:155: trailing whitespace.
++  const YAML_PATH = path.join(process.cwd(), 'litellm-config.yaml')
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:156: trailing whitespace.
++  const yamlBefore = fs.readFileSync(YAML_PATH, 'utf-8')
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:157: trailing whitespace.
++  const backupsBefore = fs.readdirSync(process.cwd()).filter(f => f.startsWith('litellm-config.yaml.backup-'))
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:158: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:159: trailing whitespace.
++  const originalFetch = globalThis.fetch
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:160: trailing whitespace.
++  globalThis.fetch = (async (url: string | URL | Request) => {
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:161: trailing whitespace.
++    fetchCalls.count += 1
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:162: trailing whitespace.
++    fetchCalls.urls.push(String(url))
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:163: trailing whitespace.
++    return new Response(JSON.stringify({ status: 'ok' }), { status: 200, headers: { 'content-type': 'application/json' } })
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:164: trailing whitespace.
++  }) as typeof fetch
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:165: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:166: trailing whitespace.
++  try {
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:167: trailing whitespace.
++    setConfiguredProviders(true)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:168: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:169: trailing whitespace.
++    // B1-T1 — read allowed.
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:170: trailing whitespace.
++    {
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:171: trailing whitespace.
++      const scenario = 'B1-T1-read-allowed-dry-run'
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:172: trailing whitespace.
++      const before = verdicts.length
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:173: trailing whitespace.
++      const c = counters()
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:174: trailing whitespace.
++      const { status, body } = await post({ write: false })
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:175: trailing whitespace.
++      check(verdicts, scenario, 'HTTP 200 (lectura permitida)', status === 200, status)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:176: trailing whitespace.
++      check(verdicts, scenario, 'ok === true', body.ok === true, body)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:177: trailing whitespace.
++      check(verdicts, scenario, 'deploymentCount === 1 (groq real del catálogo)', body.deploymentCount === 1, body)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:178: trailing whitespace.
++      check(verdicts, scenario, 'sin token de mutación requerido para leer', true)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:179: trailing whitespace.
++      assertZeroSideEffects(verdicts, scenario, c)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:180: trailing whitespace.
++      if (verdicts.length === before) verdicts.push({ scenario, ok: true })
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:181: trailing whitespace.
++    }
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:182: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:183: trailing whitespace.
++    // B1-T2 — write blocked (R-28 contract).
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:184: trailing whitespace.
++    {
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:185: trailing whitespace.
++      const scenario = 'B1-T2-write-blocked-409-R28'
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:186: trailing whitespace.
++      const before = verdicts.length
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:187: trailing whitespace.
++      const c = counters()
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:188: trailing whitespace.
++      const { status, body } = await post({ write: true })
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:189: trailing whitespace.
++      check(verdicts, scenario, 'HTTP 409', status === 409, status)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:190: trailing whitespace.
++      check(verdicts, scenario, 'code ROUTING_CONFIG_WRITE_BLOCKED_R28', body.code === 'ROUTING_CONFIG_WRITE_BLOCKED_R28', body)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:191: trailing whitespace.
++      check(verdicts, scenario, 'ok === false', body.ok === false, body)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:192: trailing whitespace.
++      assertZeroSideEffects(verdicts, scenario, c)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:193: trailing whitespace.
++      if (verdicts.length === before) verdicts.push({ scenario, ok: true })
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:194: trailing whitespace.
++    }
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:195: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:196: trailing whitespace.
++    // B1-T3 — write=false does NOT authorize sync (a real write).
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:197: trailing whitespace.
++    {
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:198: trailing whitespace.
++      const scenario = 'B1-T3-write-false-does-not-authorize-sync'
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:199: trailing whitespace.
++      const before = verdicts.length
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:200: trailing whitespace.
++      const c = counters()
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:201: trailing whitespace.
++      const { status, body } = await post({ write: false, syncViaAdminApi: true })
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:202: trailing whitespace.
++      check(verdicts, scenario, 'HTTP 409 (sync bloqueado)', status === 409, status)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:203: trailing whitespace.
++      check(verdicts, scenario, 'code ROUTING_SYNC_BLOCKED_R28', body.code === 'ROUTING_SYNC_BLOCKED_R28', body)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:204: trailing whitespace.
++      check(verdicts, scenario, 'ok === false', body.ok === false, body)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:205: trailing whitespace.
++      check(verdicts, scenario, 'cliente admin NO construido', adminClientConstructions - c.adminCtor === 0)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:206: trailing whitespace.
++      assertZeroSideEffects(verdicts, scenario, c)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:207: trailing whitespace.
++      if (verdicts.length === before) verdicts.push({ scenario, ok: true })
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:208: trailing whitespace.
++    }
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:209: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:210: trailing whitespace.
++    // B1-T4 — recreate guarded (no token / wrong token).
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:211: trailing whitespace.
++    {
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:212: trailing whitespace.
++      const scenario = 'B1-T4-recreate-guarded-no-token-and-wrong-token'
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:213: trailing whitespace.
++      const before = verdicts.length
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:214: trailing whitespace.
++      const c = counters()
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:215: trailing whitespace.
++      const { status: s1, body: b1 } = await post({ write: false, recreate: true })
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:216: trailing whitespace.
++      check(verdicts, scenario, 'sin token: HTTP 403', s1 === 403, s1)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:217: trailing whitespace.
++      check(verdicts, scenario, 'sin token: code POOL_MUTATION_AUTH_NOT_CONFIGURED', b1.code === 'POOL_MUTATION_AUTH_NOT_CONFIGURED', b1)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:218: trailing whitespace.
++      assertZeroSideEffects(verdicts, scenario, c)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:219: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:220: trailing whitespace.
++      process.env.AICF_POOL_MUTATION_AUTH = TEST_TOKEN
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:221: trailing whitespace.
++      try {
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:222: trailing whitespace.
++        const c2 = counters()
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:223: trailing whitespace.
++        const { status: s2, body: b2 } = await post({ write: false, recreate: true }, { 'x-aicf-pool-mutation-auth': 'definitely-wrong-token' })
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:224: trailing whitespace.
++        check(verdicts, scenario, 'token inválido: HTTP 403', s2 === 403, s2)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:225: trailing whitespace.
++        check(verdicts, scenario, 'token inválido: code POOL_MUTATION_UNAUTHORIZED', b2.code === 'POOL_MUTATION_UNAUTHORIZED', b2)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:226: trailing whitespace.
++        assertZeroSideEffects(verdicts, scenario, c2)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:227: trailing whitespace.
++      } finally {
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:228: trailing whitespace.
++        delete process.env.AICF_POOL_MUTATION_AUTH
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:229: trailing whitespace.
++      }
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:230: trailing whitespace.
++      if (verdicts.length === before) verdicts.push({ scenario, ok: true })
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:231: trailing whitespace.
++    }
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:232: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:233: trailing whitespace.
++    // B1-T5 — sync blocked even with a VALID token.
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:234: trailing whitespace.
++    {
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:235: trailing whitespace.
++      const scenario = 'B1-T5-sync-blocked-even-with-valid-token'
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:236: trailing whitespace.
++      const before = verdicts.length
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:237: trailing whitespace.
++      process.env.AICF_POOL_MUTATION_AUTH = TEST_TOKEN
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:238: trailing whitespace.
++      try {
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:239: trailing whitespace.
++        const c = counters()
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:240: trailing whitespace.
++        const { status, body } = await post({ write: false, syncViaAdminApi: true }, { 'x-aicf-pool-mutation-auth': TEST_TOKEN })
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:241: trailing whitespace.
++        check(verdicts, scenario, 'HTTP 409 (R-28 prevalece sobre el token)', status === 409, status)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:242: trailing whitespace.
++        check(verdicts, scenario, 'code ROUTING_SYNC_BLOCKED_R28', body.code === 'ROUTING_SYNC_BLOCKED_R28', body)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:243: trailing whitespace.
++        check(verdicts, scenario, 'syncDeployments NO invocado', adminSyncCalls - c.adminSync === 0)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:244: trailing whitespace.
++        assertZeroSideEffects(verdicts, scenario, c)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:245: trailing whitespace.
++      } finally {
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:246: trailing whitespace.
++        delete process.env.AICF_POOL_MUTATION_AUTH
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:247: trailing whitespace.
++      }
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:248: trailing whitespace.
++      if (verdicts.length === before) verdicts.push({ scenario, ok: true })
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:249: trailing whitespace.
++    }
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:250: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:251: trailing whitespace.
++    // B1-T6 — guard precedes the provider gate (zero providers → 403, not 400).
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:252: trailing whitespace.
++    {
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:253: trailing whitespace.
++      const scenario = 'B1-T6-guard-precedes-provider-gate'
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:254: trailing whitespace.
++      const before = verdicts.length
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:255: trailing whitespace.
++      setConfiguredProviders(false)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:256: trailing whitespace.
++      const c = counters()
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:257: trailing whitespace.
++      const { status, body } = await post({ write: false, recreate: true })
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:258: trailing whitespace.
++      check(verdicts, scenario, 'HTTP 403 (guard ANTES del gate de proveedores, no 400)', status === 403, status)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:259: trailing whitespace.
++      check(verdicts, scenario, 'code POOL_MUTATION_AUTH_NOT_CONFIGURED', body.code === 'POOL_MUTATION_AUTH_NOT_CONFIGURED', body)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:260: trailing whitespace.
++      assertZeroSideEffects(verdicts, scenario, c)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:261: trailing whitespace.
++      setConfiguredProviders(true)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:262: trailing whitespace.
++      if (verdicts.length === before) verdicts.push({ scenario, ok: true })
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:263: trailing whitespace.
++    }
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:264: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:265: trailing whitespace.
++    // B1-T7 — errors identify the cause without secrets.
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:266: trailing whitespace.
++    {
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:267: trailing whitespace.
++      const scenario = 'B1-T7-errors-identify-cause-without-secrets'
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:268: trailing whitespace.
++      const before = verdicts.length
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:269: trailing whitespace.
++      const c = counters()
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:270: trailing whitespace.
++      const r1 = await post({ write: true })
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:271: trailing whitespace.
++      const r2 = await post({ write: false, recreate: true })
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:272: trailing whitespace.
++      process.env.AICF_POOL_MUTATION_AUTH = TEST_TOKEN
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:273: trailing whitespace.
++      let r3: { status: number; body: Record<string, unknown> }
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:274: trailing whitespace.
++      try {
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:275: trailing whitespace.
++        r3 = await post({ write: false, syncViaAdminApi: true }, { 'x-aicf-pool-mutation-auth': TEST_TOKEN })
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:276: trailing whitespace.
++      } finally {
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:277: trailing whitespace.
++        delete process.env.AICF_POOL_MUTATION_AUTH
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:278: trailing whitespace.
++      }
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:279: trailing whitespace.
++      check(verdicts, scenario, 'r1 identifica la causa (code presente)', typeof r1.body.code === 'string' && r1.body.code.length > 0, r1.body)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:280: trailing whitespace.
++      check(verdicts, scenario, 'r2 identifica la causa (code presente)', typeof r2.body.code === 'string' && r2.body.code.length > 0, r2.body)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:281: trailing whitespace.
++      check(verdicts, scenario, 'r3 identifica la causa (code presente)', typeof r3.body.code === 'string' && r3.body.code.length > 0, r3.body)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:282: trailing whitespace.
++      assertNoSecrets(verdicts, scenario, r1.body)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:283: trailing whitespace.
++      assertNoSecrets(verdicts, scenario, r2.body)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:284: trailing whitespace.
++      assertNoSecrets(verdicts, scenario, r3.body)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:285: trailing whitespace.
++      assertZeroSideEffects(verdicts, scenario, c)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:286: trailing whitespace.
++      if (verdicts.length === before) verdicts.push({ scenario, ok: true })
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:287: trailing whitespace.
++    }
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:288: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:289: trailing whitespace.
++    // B1-T8 — R-28 keeps its protections: valid token + headers do NOT unlock write.
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:290: trailing whitespace.
++    {
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:291: trailing whitespace.
++      const scenario = 'B1-T8-R28-write-still-blocked-with-valid-token'
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:292: trailing whitespace.
++      const before = verdicts.length
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:293: trailing whitespace.
++      process.env.AICF_POOL_MUTATION_AUTH = TEST_TOKEN
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:294: trailing whitespace.
++      try {
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:295: trailing whitespace.
++        const c = counters()
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:296: trailing whitespace.
++        const { status, body } = await post(
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:297: trailing whitespace.
++          { write: true, recreate: true, syncViaAdminApi: true },
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:298: trailing whitespace.
++          { 'x-aicf-pool-mutation-auth': TEST_TOKEN, Authorization: `Bearer ${TEST_APP_KEY}`, 'X-Admin-Override': 'true' },
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:299: trailing whitespace.
++        )
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:300: trailing whitespace.
++        check(verdicts, scenario, 'HTTP 409 (R-28 intacto)', status === 409, status)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:301: trailing whitespace.
++        check(verdicts, scenario, 'code ROUTING_CONFIG_WRITE_BLOCKED_R28', body.code === 'ROUTING_CONFIG_WRITE_BLOCKED_R28', body)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:302: trailing whitespace.
++        assertZeroSideEffects(verdicts, scenario, c)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:303: trailing whitespace.
++      } finally {
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:304: trailing whitespace.
++        delete process.env.AICF_POOL_MUTATION_AUTH
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:305: trailing whitespace.
++      }
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:306: trailing whitespace.
++      if (verdicts.length === before) verdicts.push({ scenario, ok: true })
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:307: trailing whitespace.
++    }
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:308: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:309: trailing whitespace.
++    // B1-T9 — authorized recreate executes (mocked).
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:310: trailing whitespace.
++    {
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:311: trailing whitespace.
++      const scenario = 'B1-T9-authorized-recreate-executes'
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:312: trailing whitespace.
++      const before = verdicts.length
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:313: trailing whitespace.
++      process.env.AICF_POOL_MUTATION_AUTH = TEST_TOKEN
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:314: trailing whitespace.
++      try {
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:315: trailing whitespace.
++        const c = counters()
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:316: trailing whitespace.
++        const { status, body } = await post({ write: false, recreate: true }, { 'x-aicf-pool-mutation-auth': TEST_TOKEN })
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:317: trailing whitespace.
++        check(verdicts, scenario, 'HTTP 200 (mutación autorizada permitida)', status === 200, status)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:318: trailing whitespace.
++        check(verdicts, scenario, 'ok === true', body.ok === true, body)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:319: trailing whitespace.
++        check(verdicts, scenario, 'recreateLiteLLMContainer invocada exactamente 1 vez', recreateCalls - c.recreate === 1, { before: c.recreate, after: recreateCalls })
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:320: trailing whitespace.
++        check(verdicts, scenario, 'healthy presente', 'healthy' in body, body)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:321: trailing whitespace.
++        check(verdicts, scenario, 'writeRoutingYamlToDisk en CERO (solo recreate)', writeYamlCalls - c.write === 0)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:322: trailing whitespace.
++        check(verdicts, scenario, 'fetch en CERO (recreate mockeado)', fetchCalls.count - c.fetch === 0)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:323: trailing whitespace.
++      } finally {
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:324: trailing whitespace.
++        delete process.env.AICF_POOL_MUTATION_AUTH
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:325: trailing whitespace.
++      }
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:326: trailing whitespace.
++      if (verdicts.length === before) verdicts.push({ scenario, ok: true })
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:327: trailing whitespace.
++    }
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:328: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:329: trailing whitespace.
++    // GLOBAL — zero network, yaml intact, no backups.
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:330: trailing whitespace.
++    {
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:331: trailing whitespace.
++      const scenario = 'GLOBAL-zero-side-effects-and-yaml-intact'
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:332: trailing whitespace.
++      const before = verdicts.length
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:333: trailing whitespace.
++      check(verdicts, scenario, 'writeRoutingYamlToDisk invocada 0 veces en TODA la suite', writeYamlCalls === 0, writeYamlCalls)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:334: trailing whitespace.
++      check(verdicts, scenario, 'NINGÚN fetch en todo el proceso hijo', fetchCalls.count === 0, fetchCalls.urls)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:335: trailing whitespace.
++      const yamlAfter = fs.readFileSync(YAML_PATH, 'utf-8')
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:336: trailing whitespace.
++      check(verdicts, scenario, 'litellm-config.yaml byte-idéntico', yamlAfter === yamlBefore)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:337: trailing whitespace.
++      const backupsAfter = fs.readdirSync(process.cwd()).filter(f => f.startsWith('litellm-config.yaml.backup-'))
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:338: trailing whitespace.
++      check(verdicts, scenario, 'sin archivos backup nuevos', backupsAfter.length === backupsBefore.length, { before: backupsBefore, after: backupsAfter })
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:339: trailing whitespace.
++      if (verdicts.length === before) verdicts.push({ scenario, ok: true })
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:340: trailing whitespace.
++    }
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:341: trailing whitespace.
++  } finally {
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:342: trailing whitespace.
++    globalThis.fetch = originalFetch
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:343: trailing whitespace.
++    try {
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:344: trailing whitespace.
++      const yamlNow = fs.readFileSync(YAML_PATH, 'utf-8')
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:345: trailing whitespace.
++      if (yamlNow !== yamlBefore) fs.writeFileSync(YAML_PATH, yamlBefore, 'utf-8')
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:346: trailing whitespace.
++    } catch {}
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:347: trailing whitespace.
++  }
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:348: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:349: trailing whitespace.
++  fs.writeFileSync(RESULTS_PATH, JSON.stringify({ verdicts, expectedScenarioIds }, null, 2))
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:350: trailing whitespace.
++  const failed = verdicts.filter(v => !v.ok)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:351: trailing whitespace.
++  console.log(`P3B1-CHILD: ${verdicts.length - failed.length}/${verdicts.length} checks OK`)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:352: trailing whitespace.
++  process.exit(failed.length > 0 ? 1 : 0)
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:353: trailing whitespace.
++}
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:354: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/P3B1-RoutingApplyGuard.child.ts:355: trailing whitespace.
++await main()
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:1: trailing whitespace.
++// =============================================================================
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:2: trailing whitespace.
++// AICF V3 — AICF-R28-CLOSURE-001 — R28 SCENARIOS (ISOLATED CHILD PROCESS)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:3: trailing whitespace.
++// =============================================================================
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:4: trailing whitespace.
++// This is NOT a test file (bun test never collects it — no *.test.ts name).
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:5: trailing whitespace.
++// The parent test (R28-WriteGuard.test.ts) spawns it with `bun`.
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:6: trailing whitespace.
++//
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:7: trailing whitespace.
++// WHY a child process: bun's mock.module REGISTRIES ARE PROCESS-GLOBAL and
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:8: trailing whitespace.
++// leak across test files (verified in 5ER3/C9/C10). The R28 counter mocks of
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:9: trailing whitespace.
++// '@/lib/ai/LiteLLMConfigBuilder' (write/recreate functions) and
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:10: trailing whitespace.
++// '@/lib/ai/LiteLLMAdminClient' must never leak into the shared suite.
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:11: trailing whitespace.
++//
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:12: trailing whitespace.
++// R-28 coverage (mandate AICF-R28-CLOSURE-001 §7):
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:13: trailing whitespace.
++//   R28-T1  write=true → HTTP 409 + code ROUTING_CONFIG_WRITE_BLOCKED_R28 +
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:14: trailing whitespace.
++//           explanatory message; NO file written; NO mutating LiteLLM admin
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:15: trailing whitespace.
++//           API call; NO state modified. Truthy variants that the legacy
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:16: trailing whitespace.
++//           `if (write)` branch would have written ("true", 1, "false") are
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:17: trailing whitespace.
++//           blocked too — the guard uses the SAME truthiness trigger.
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:18: trailing whitespace.
++//   R28-T2  Early block: the guard runs BEFORE the 'No configured providers'
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:19: trailing whitespace.
++//           gate (409, not 400, with zero providers configured) and before
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:20: trailing whitespace.
++//           any filesystem write / docker recreate / admin sync. Explicit
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:21: trailing whitespace.
++//           detection: counters on writeRoutingYamlToDisk,
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:22: trailing whitespace.
++//           recreateLiteLLMContainer and the admin client, plus a byte-level
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:23: trailing whitespace.
++//           snapshot of litellm-config.yaml and backup-file listing.
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:24: trailing whitespace.
++//   R28-T3  write=false preserves the current behavior: 200 dry-run
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:25: trailing whitespace.
++//           (ok/deploymentCount/discoverySource, NO written/backup keys),
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:26: trailing whitespace.
++//           400 'No configured providers' preserved. P3-B1 UPDATE
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:27: trailing whitespace.
++//           (AICF-P3B1 §3.2/§7): the non-write MUTATION flags (recreate,
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:28: trailing whitespace.
++//           syncViaAdminApi) are NO LONGER unguarded — without a valid
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:29: trailing whitespace.
++//           mutation token both are blocked fail-closed BEFORE any side
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:30: trailing whitespace.
++//           effect (P3A-GAP-006 vías 2/3); with a VALID token recreate
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:31: trailing whitespace.
++//           executes (authorized mutation, mocked) while syncViaAdminApi
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:32: trailing whitespace.
++//           remains blocked by the R-28 builder-divergence layer (it
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:33: trailing whitespace.
++//           applies builder output to the proxy DB). Reads stay ungated.
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:34: trailing whitespace.
++//   R28-T4  Absent / falsy `write` ({}, {write:null}, {write:0},
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:35: trailing whitespace.
++//           {write:false}) keeps the previous semantics (200 dry-run).
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:36: trailing whitespace.
++//   R28-T5  No auth bypass and no extra capabilities: headers cannot bypass
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:37: trailing whitespace.
++//           the guard; write=false without credentials behaves as before;
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:38: trailing whitespace.
++//           the 409 body only carries {ok, code, error}.
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:39: trailing whitespace.
++//   R28-T6  Regression of the surrounding suites is run by the PARENT test
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:40: trailing whitespace.
++//           file (there is no pre-existing routing/apply suite — verified by
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:41: trailing whitespace.
++//           inspection; see TEST-REPORT).
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:42: trailing whitespace.
++//
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:43: trailing whitespace.
++// Hermetic (US$0): the admin client and the write/recreate functions are
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:44: trailing whitespace.
++// fully mocked (no docker, no LiteLLM contact, no provider inference);
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:45: trailing whitespace.
++// global fetch is stubbed and counted; the REAL repo litellm-config.yaml is
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:46: trailing whitespace.
++// snapshotted and defensively restored in `finally`.
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:47: trailing whitespace.
++// =============================================================================
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:48: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:49: trailing whitespace.
++import { mock } from 'bun:test'
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:50: trailing whitespace.
++import * as fs from 'node:fs'
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:51: trailing whitespace.
++import * as path from 'node:path'
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:52: trailing whitespace.
++import { NextRequest } from 'next/server'
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:53: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:54: trailing whitespace.
++const RESULTS_PATH = process.env.R28_CHILD_RESULTS ?? '/tmp/r28-child-results.json'
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:55: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:56: trailing whitespace.
++// -----------------------------------------------------------------------------
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:57: trailing whitespace.
++// Defense counters — the write path must NEVER run in this suite.
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:58: trailing whitespace.
++// -----------------------------------------------------------------------------
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:59: trailing whitespace.
++let writeYamlCalls = 0
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:60: trailing whitespace.
++let recreateCalls = 0
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:61: trailing whitespace.
++let adminClientConstructions = 0
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:62: trailing whitespace.
++let adminSyncCalls = 0
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:63: trailing whitespace.
++const writeYamlArgs: Array<{ yaml: string; yamlPath?: string }> = []
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:64: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:65: trailing whitespace.
++// Real builder functions are PRESERVED (spread) so the dry-run behavior
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:66: trailing whitespace.
++// exercised by T3/T4 is the REAL catalog logic; ONLY the two side-effect
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:67: trailing whitespace.
++// functions are wrapped with counters.
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:68: trailing whitespace.
++const realBuilder = await import('@/lib/ai/LiteLLMConfigBuilder')
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:69: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:70: trailing whitespace.
++mock.module('@/lib/ai/LiteLLMConfigBuilder', () => ({
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:71: trailing whitespace.
++  ...realBuilder,
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:72: trailing whitespace.
++  writeRoutingYamlToDisk: async (yamlContent: string, yamlPath?: string) => {
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:73: trailing whitespace.
++    writeYamlCalls += 1
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:74: trailing whitespace.
++    writeYamlArgs.push({ yaml: yamlContent, yamlPath })
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:75: trailing whitespace.
++    return { written: yamlPath ?? 'litellm-config.yaml', backup: null }
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:76: trailing whitespace.
++  },
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:77: trailing whitespace.
++  recreateLiteLLMContainer: async () => {
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:78: trailing whitespace.
++    recreateCalls += 1
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:79: trailing whitespace.
++    return { stdout: '', healthy: false }
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:80: trailing whitespace.
++  },
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:81: trailing whitespace.
++}))
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:82: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:83: trailing whitespace.
++// LiteLLMAdminClient is dynamically imported by the route when
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:84: trailing whitespace.
++// syncViaAdminApi=true; the mock counts every construction/sync and never
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:85: trailing whitespace.
++// touches the network (no /model/info, /model/new, /model/delete fetches).
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:86: trailing whitespace.
++mock.module('@/lib/ai/LiteLLMAdminClient', () => {
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:87: trailing whitespace.
++  class LiteLLMAdminClientMock {
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:88: trailing whitespace.
++    constructor() { adminClientConstructions += 1 }
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:89: trailing whitespace.
++    async listDeployments() { return [] }
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:90: trailing whitespace.
++    async addDeployment() { return { success: true } }
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:91: trailing whitespace.
++    async deleteDeployment() { return { success: true } }
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:92: trailing whitespace.
++    async syncDeployments() {
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:93: trailing whitespace.
++      adminSyncCalls += 1
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:94: trailing whitespace.
++      return { added: [], removed: [], unchanged: 0 }
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:95: trailing whitespace.
++    }
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:96: trailing whitespace.
++  }
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:97: trailing whitespace.
++  return {
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:98: trailing whitespace.
++    LiteLLMAdminClient: LiteLLMAdminClientMock,
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:99: trailing whitespace.
++    getLiteLLMAdminClient: () => {
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:100: trailing whitespace.
++      adminClientConstructions += 1
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:101: trailing whitespace.
++      return new LiteLLMAdminClientMock()
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:102: trailing whitespace.
++    },
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:103: trailing whitespace.
++  }
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:104: trailing whitespace.
++})
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:105: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:106: trailing whitespace.
++// Route imported AFTER the mocks are registered.
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:107: trailing whitespace.
++const route = await import('@/app/api/providers/routing/apply/route')
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:108: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:109: trailing whitespace.
++// -----------------------------------------------------------------------------
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:110: trailing whitespace.
++// Runner
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:111: trailing whitespace.
++// -----------------------------------------------------------------------------
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:112: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:113: trailing whitespace.
++interface Verdict { scenario: string; ok: boolean; error?: string; details?: unknown }
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:114: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:115: trailing whitespace.
++function check(v: Verdict[], scenario: string, name: string, cond: boolean, detail?: unknown) {
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:116: trailing whitespace.
++  if (!cond) v.push({ scenario, ok: false, error: `assertion failed: ${name}`, details: detail })
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:117: trailing whitespace.
++}
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:118: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:119: trailing whitespace.
++const { PROVIDER_DEFINITIONS } = await import('@/lib/ai/ProviderDefinitions')
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:120: trailing whitespace.
++const ALL_PROVIDER_ENV_KEYS = Array.from(new Set(PROVIDER_DEFINITIONS.flatMap(d => d.credentialEnvVars)))
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:121: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:122: trailing whitespace.
++function setConfiguredProviders(configured: boolean) {
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:123: trailing whitespace.
++  for (const key of ALL_PROVIDER_ENV_KEYS) delete process.env[key]
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:124: trailing whitespace.
++  if (configured) process.env.GROQ_API_KEY = 'r28-guard-test-key'
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:125: trailing whitespace.
++  process.env.LITELLM_BASE_URL = 'http://litellm-r28-guard.test'
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:126: trailing whitespace.
++  // FASE D (§6.1): la ruta exige autorización HTTP fail-closed para TODA solicitud.
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:128: trailing whitespace.
++  process.env.LITELLM_API_KEY = 'r28-guard-test-key'
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:129: trailing whitespace.
++  // P3-B1: the mutation-auth token must be unset unless a scenario sets it
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:130: trailing whitespace.
++  // explicitly (defensive against inherited environment state).
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:131: trailing whitespace.
++  delete process.env.AICF_POOL_MUTATION_AUTH
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:132: trailing whitespace.
++}
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:133: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:134: trailing whitespace.
++async function post(body: unknown, headers?: Record<string, string>): Promise<{ status: number; body: Record<string, unknown> }> {
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:135: trailing whitespace.
++  const req = new NextRequest('http://localhost:3000/api/providers/routing/apply', {
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:136: trailing whitespace.
++    method: 'POST',
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:137: trailing whitespace.
++    headers: { 'content-type': 'application/json', 'x-aicf-generation-auth': process.env.AICF_GENERATION_AUTH, ...(headers ?? {}) },
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:138: trailing whitespace.
++    body: JSON.stringify(body),
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:139: trailing whitespace.
++  })
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:140: trailing whitespace.
++  const res = await route.POST(req)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:141: trailing whitespace.
++  const json = (await res.json()) as Record<string, unknown>
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:142: trailing whitespace.
++  return { status: res.status, body: json }
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:143: trailing whitespace.
++}
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:144: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:145: trailing whitespace.
++const fetchCalls: { count: number; urls: string[] } = { count: 0, urls: [] }
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:146: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:147: trailing whitespace.
++interface Counters { write: number; recreate: number; adminCtor: number; adminSync: number; fetch: number }
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:148: trailing whitespace.
++function counters(): Counters {
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:149: trailing whitespace.
++  return { write: writeYamlCalls, recreate: recreateCalls, adminCtor: adminClientConstructions, adminSync: adminSyncCalls, fetch: fetchCalls.count }
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:150: trailing whitespace.
++}
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:151: trailing whitespace.
++function assertZeroSideEffects(v: Verdict[], scenario: string, before: Counters) {
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:152: trailing whitespace.
++  const now = counters()
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:153: trailing whitespace.
++  check(v, scenario, 'writeRoutingYamlToDisk NO invocada (filesystem de escritura en cero)', now.write - before.write === 0, { before: before.write, after: now.write })
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:154: trailing whitespace.
++  check(v, scenario, 'recreateLiteLLMContainer NO invocada (docker en cero)', now.recreate - before.recreate === 0, { before: before.recreate, after: now.recreate })
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:155: trailing whitespace.
++  check(v, scenario, 'LiteLLMAdminClient NO construido (API administrativa en cero)', now.adminCtor - before.adminCtor === 0, { before: before.adminCtor, after: now.adminCtor })
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:156: trailing whitespace.
++  check(v, scenario, 'syncDeployments NO invocado (mutación admin en cero)', now.adminSync - before.adminSync === 0, { before: before.adminSync, after: now.adminSync })
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:157: trailing whitespace.
++  check(v, scenario, 'fetch global en CERO (cero red)', now.fetch - before.fetch === 0, { before: before.fetch, after: now.fetch })
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:158: trailing whitespace.
++}
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:159: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:160: trailing whitespace.
++const CODE = 'ROUTING_CONFIG_WRITE_BLOCKED_R28'
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:161: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:162: trailing whitespace.
++function assertBlocked(v: Verdict[], scenario: string, status: number, body: Record<string, unknown>, before: Counters) {
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:163: trailing whitespace.
++  check(v, scenario, 'HTTP 409 (conflicto)', status === 409, status)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:164: trailing whitespace.
++  check(v, scenario, `code estable '${CODE}'`, body.code === CODE, body)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:165: trailing whitespace.
++  check(v, scenario, 'ok === false', body.ok === false, body)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:166: trailing whitespace.
++  check(v, scenario, 'mensaje explica la causa (builder / callbacks / litellm-config.yaml)', typeof body.error === 'string' && body.error.includes('LiteLLMConfigBuilder') && body.error.includes('callbacks') && body.error.includes('litellm-config.yaml'), body.error)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:167: trailing whitespace.
++  check(v, scenario, 'sin clave written (ningún archivo escrito)', !('written' in body), body)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:168: trailing whitespace.
++  check(v, scenario, 'sin clave backup (ningún backup tomado)', !('backup' in body), body)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:169: trailing whitespace.
++  assertZeroSideEffects(v, scenario, before)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:170: trailing whitespace.
++}
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:171: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:172: trailing whitespace.
++async function main() {
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:173: trailing whitespace.
++  const verdicts: Verdict[] = []
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:174: trailing whitespace.
++  const expectedScenarioIds = [
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:175: trailing whitespace.
++    'T1-write-blocked-409',
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:176: trailing whitespace.
++    'T1b-write-blocked-all-side-effect-flags',
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:177: trailing whitespace.
++    'T1c-truthy-write-values-blocked',
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:178: trailing whitespace.
++    'T2-early-block-before-provider-check',
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:179: trailing whitespace.
++    'T3-write-false-preserved',
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:180: trailing whitespace.
++    'T3b-non-write-flags-preserved',
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:181: trailing whitespace.
++    'T3c-400-no-providers-preserved',
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:182: trailing whitespace.
++    'T4-param-absent-and-falsy-preserved',
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:183: trailing whitespace.
++    'T5-no-bypass-no-extra-capabilities',
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:184: trailing whitespace.
++    'GLOBAL-zero-write-path-and-yaml-intact',
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:185: trailing whitespace.
++  ]
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:186: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:187: trailing whitespace.
++  // litellm-config.yaml byte-level snapshot (defense-in-depth: even if the
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:188: trailing whitespace.
++  // mocks were bypassed, a real write would be detected and reverted).
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:189: trailing whitespace.
++  const YAML_PATH = path.join(process.cwd(), 'litellm-config.yaml')
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:190: trailing whitespace.
++  const yamlBefore = fs.readFileSync(YAML_PATH, 'utf-8')
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:191: trailing whitespace.
++  const backupsBefore = fs.readdirSync(process.cwd()).filter(f => f.startsWith('litellm-config.yaml.backup-'))
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:192: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:193: trailing whitespace.
++  // Fetch stub: counts contacts (must stay ZERO for every R28 scenario).
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:194: trailing whitespace.
++  const originalFetch = globalThis.fetch
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:195: trailing whitespace.
++  globalThis.fetch = (async (url: string | URL | Request) => {
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:196: trailing whitespace.
++    fetchCalls.count += 1
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:197: trailing whitespace.
++    fetchCalls.urls.push(String(url))
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:198: trailing whitespace.
++    return new Response(JSON.stringify({ status: 'ok' }), { status: 200, headers: { 'content-type': 'application/json' } })
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:199: trailing whitespace.
++  }) as typeof fetch
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:200: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:201: trailing whitespace.
++  try {
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:202: trailing whitespace.
++    setConfiguredProviders(true)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:203: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:204: trailing whitespace.
++    // -------------------------------------------------------------------------
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:205: trailing whitespace.
++    // T1 — write=true (petición que hoy escribiría) → 409 explícito, cero efectos.
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:206: trailing whitespace.
++    // -------------------------------------------------------------------------
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:207: trailing whitespace.
++    {
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:208: trailing whitespace.
++      const scenario = 'T1-write-blocked-409'
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:209: trailing whitespace.
++      const before = verdicts.length
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:210: trailing whitespace.
++      const c = counters()
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:211: trailing whitespace.
++      const { status, body } = await post({ write: true })
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:212: trailing whitespace.
++      assertBlocked(verdicts, scenario, status, body, c)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:213: trailing whitespace.
++      if (verdicts.length === before) verdicts.push({ scenario, ok: true })
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:214: trailing whitespace.
++    }
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:215: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:216: trailing whitespace.
++    // -------------------------------------------------------------------------
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:217: trailing whitespace.
++    // T1b — write=true CON TODOS los flags de efecto secundario → el guard
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:218: trailing whitespace.
++    // precede a recreate (docker) y a syncViaAdminApi (API administrativa).
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:219: trailing whitespace.
++    // -------------------------------------------------------------------------
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:220: trailing whitespace.
++    {
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:221: trailing whitespace.
++      const scenario = 'T1b-write-blocked-all-side-effect-flags'
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:222: trailing whitespace.
++      const before = verdicts.length
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:223: trailing whitespace.
++      const c = counters()
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:224: trailing whitespace.
++      const { status, body } = await post({ write: true, recreate: true, syncViaAdminApi: true, useDiscovery: false })
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:225: trailing whitespace.
++      assertBlocked(verdicts, scenario, status, body, c)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:226: trailing whitespace.
++      if (verdicts.length === before) verdicts.push({ scenario, ok: true })
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:227: trailing whitespace.
++    }
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:228: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:229: trailing whitespace.
++    // -------------------------------------------------------------------------
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:230: trailing whitespace.
++    // T1c — valores truthy que el `if (write)` legado TRATARÍA como escritura
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:231: trailing whitespace.
++    // ("true", 1, "false") → también bloqueados (sin ventana de escape).
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:232: trailing whitespace.
++    // -------------------------------------------------------------------------
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:233: trailing whitespace.
++    {
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:234: trailing whitespace.
++      const scenario = 'T1c-truthy-write-values-blocked'
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:235: trailing whitespace.
++      const before = verdicts.length
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:236: trailing whitespace.
++      for (const writeValue of ['true', 1, 'false'] as unknown[]) {
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:237: trailing whitespace.
++        const c = counters()
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:238: trailing whitespace.
++        const { status, body } = await post({ write: writeValue })
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:239: trailing whitespace.
++        assertBlocked(verdicts, scenario, status, body, c)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:240: trailing whitespace.
++      }
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:241: trailing whitespace.
++      if (verdicts.length === before) verdicts.push({ scenario, ok: true })
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:242: trailing whitespace.
++    }
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:243: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:244: trailing whitespace.
++    // -------------------------------------------------------------------------
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:245: trailing whitespace.
++    // T2 — bloqueo TEMPRANO: sin proveedores configurados el guard responde
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:246: trailing whitespace.
++    // 409 (no el 400 'No configured providers') → precede a cualquier otra
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:247: trailing whitespace.
++    // lógica, y con cero efectos secundarios detectados explícitamente.
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:248: trailing whitespace.
++    // -------------------------------------------------------------------------
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:249: trailing whitespace.
++    {
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:250: trailing whitespace.
++      const scenario = 'T2-early-block-before-provider-check'
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:251: trailing whitespace.
++      const before = verdicts.length
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:252: trailing whitespace.
++      setConfiguredProviders(false)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:253: trailing whitespace.
++      const c = counters()
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:254: trailing whitespace.
++      const { status, body } = await post({ write: true, recreate: true, syncViaAdminApi: true })
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:255: trailing whitespace.
++      check(verdicts, scenario, 'HTTP 409 (NO 400 del gate de proveedores)', status === 409, status)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:256: trailing whitespace.
++      check(verdicts, scenario, `code estable '${CODE}'`, body.code === CODE, body)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:257: trailing whitespace.
++      assertZeroSideEffects(verdicts, scenario, c)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:258: trailing whitespace.
++      setConfiguredProviders(true)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:259: trailing whitespace.
++      if (verdicts.length === before) verdicts.push({ scenario, ok: true })
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:260: trailing whitespace.
++    }
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:261: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:262: trailing whitespace.
++    // -------------------------------------------------------------------------
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:263: trailing whitespace.
++    // T3 — write=false conserva el comportamiento: dry-run 200 con la forma
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:264: trailing whitespace.
++    // actual (ok/deploymentCount/discoverySource), SIN written/backup, sin
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:265: trailing whitespace.
++    // escrituras ni red. deploymentCount===1 (groq, catálogo REAL vía spread
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:266: trailing whitespace.
++    // del builder verdadero) demuestra que el cálculo conservado se ejecuta.
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:267: trailing whitespace.
++    // -------------------------------------------------------------------------
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:268: trailing whitespace.
++    {
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:269: trailing whitespace.
++      const scenario = 'T3-write-false-preserved'
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:270: trailing whitespace.
++      const before = verdicts.length
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:271: trailing whitespace.
++      const c = counters()
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:272: trailing whitespace.
++      const { status, body } = await post({ write: false })
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:273: trailing whitespace.
++      check(verdicts, scenario, 'HTTP 200 (dry-run conservado)', status === 200, status)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:274: trailing whitespace.
++      check(verdicts, scenario, 'ok === true', body.ok === true, body)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:275: trailing whitespace.
++      check(verdicts, scenario, 'deploymentCount === 1 (groq, builder REAL)', body.deploymentCount === 1, body)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:276: trailing whitespace.
++      check(verdicts, scenario, "discoverySource === 'bootstrap' (cache vacía)", body.discoverySource === 'bootstrap', body)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:277: trailing whitespace.
++      check(verdicts, scenario, 'sin clave written', !('written' in body), body)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:278: trailing whitespace.
++      check(verdicts, scenario, 'sin clave backup', !('backup' in body), body)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:279: trailing whitespace.
++      assertZeroSideEffects(verdicts, scenario, c)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:280: trailing whitespace.
++      if (verdicts.length === before) verdicts.push({ scenario, ok: true })
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:281: trailing whitespace.
++    }
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:282: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:283: trailing whitespace.
++    // -------------------------------------------------------------------------
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:284: trailing whitespace.
++    // T3b — P3-B1 (AICF-P3B1 §3.2/§7): los flags de mutación NO escritores
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:285: trailing whitespace.
++    // (recreate / syncViaAdminApi) ahora están protegidos por el guard común.
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:286: trailing whitespace.
++    // Parte 1: con write=false y SIN token ambos se bloquean fail-closed
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:287: trailing whitespace.
++    // (P3A-GAP-006 vías 2 y 3): cero docker, cero API administrativa, cero
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:288: trailing whitespace.
++    // red, respuesta de error con código estable.
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:289: trailing whitespace.
++    // -------------------------------------------------------------------------
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:290: trailing whitespace.
++    {
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:291: trailing whitespace.
++      const scenario = 'T3b-non-write-flags-preserved'
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:292: trailing whitespace.
++      const before = verdicts.length
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:293: trailing whitespace.
++      const c = counters()
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:294: trailing whitespace.
++      const { status, body } = await post({ write: false, recreate: true, syncViaAdminApi: true })
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:295: trailing whitespace.
++      check(verdicts, scenario, 'HTTP 403/409 (mutación no autorizada bloqueada)', status === 403 || status === 409, status)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:296: trailing whitespace.
++      check(verdicts, scenario, 'ok === false', body.ok === false, body)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:297: trailing whitespace.
++      check(verdicts, scenario, 'code estable POOL_MUTATION_* (autorización fail-closed)', typeof body.code === 'string' && body.code.startsWith('POOL_MUTATION_'), body)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:298: trailing whitespace.
++      check(verdicts, scenario, 'recreateLiteLLMContainer NO invocada (docker en cero)', recreateCalls - c.recreate === 0, { before: c.recreate, after: recreateCalls })
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:299: trailing whitespace.
++      check(verdicts, scenario, 'syncDeployments NO invocado (API administrativa en cero)', adminSyncCalls - c.adminSync === 0, { before: c.adminSync, after: adminSyncCalls })
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:300: trailing whitespace.
++      check(verdicts, scenario, 'sin clave written (nada se escribió)', !('written' in body), body)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:301: trailing whitespace.
++      check(verdicts, scenario, 'writeRoutingYamlToDisk sigue en CERO', writeYamlCalls - c.write === 0, { before: c.write, after: writeYamlCalls })
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:302: trailing whitespace.
++      check(verdicts, scenario, 'fetch en CERO (sin red)', fetchCalls.count - c.fetch === 0, { before: c.fetch, after: fetchCalls.count })
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:303: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:304: trailing whitespace.
++      // Parte 2 — mutación AUTORIZADA: con AICF_POOL_MUTATION_AUTH configurado
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:305: trailing whitespace.
++      // y el token presente en la cabecera x-aicf-pool-mutation-auth, el
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:306: trailing whitespace.
++      // recreate se ejecuta (mockeado: cero docker real) y el dry-run sigue
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:307: trailing whitespace.
++      // funcionando → el guard no sobre-bloquea operaciones autorizadas.
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:308: trailing whitespace.
++      process.env.AICF_POOL_MUTATION_AUTH = 'r28-mutation-test-token'
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:309: trailing whitespace.
++      try {
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:310: trailing whitespace.
++        const c2 = counters()
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:311: trailing whitespace.
++        const { status: s2, body: b2 } = await post({ write: false, recreate: true }, { 'x-aicf-pool-mutation-auth': 'r28-mutation-test-token' })
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:312: trailing whitespace.
++        check(verdicts, scenario, 'autorizado: HTTP 200 (recreate permitido con token válido)', s2 === 200, s2)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:313: trailing whitespace.
++        check(verdicts, scenario, 'autorizado: ok === true', b2.ok === true, b2)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:314: trailing whitespace.
++        check(verdicts, scenario, 'autorizado: recreateLiteLLMContainer invocada exactamente 1 vez', recreateCalls - c2.recreate === 1, { before: c2.recreate, after: recreateCalls })
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:315: trailing whitespace.
++        check(verdicts, scenario, 'autorizado: healthy presente (resultado del recreate mockeado)', 'healthy' in b2, b2)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:316: trailing whitespace.
++        check(verdicts, scenario, 'autorizado: sin clave written', !('written' in b2), b2)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:317: trailing whitespace.
++        check(verdicts, scenario, 'autorizado: fetch en CERO (recreate mockeado)', fetchCalls.count - c2.fetch === 0, { before: c2.fetch, after: fetchCalls.count })
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:318: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:319: trailing whitespace.
++        // Parte 3 — syncViaAdminApi sigue bloqueado por la capa R-28 del
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:320: trailing whitespace.
++        // guard común AUN CON token válido: aplica salida del builder a la
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:321: trailing whitespace.
++        // DB del proxy (misma clase de divergencia que write=true).
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:322: trailing whitespace.
++        const c3 = counters()
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:323: trailing whitespace.
++        const { status: s3, body: b3 } = await post({ write: false, syncViaAdminApi: true }, { 'x-aicf-pool-mutation-auth': 'r28-mutation-test-token' })
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:324: trailing whitespace.
++        check(verdicts, scenario, 'sync con token válido: HTTP 409 (bloqueo R-28 del sync)', s3 === 409, s3)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:325: trailing whitespace.
++        check(verdicts, scenario, 'sync con token válido: code ROUTING_SYNC_BLOCKED_R28', b3.code === 'ROUTING_SYNC_BLOCKED_R28', b3)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:326: trailing whitespace.
++        check(verdicts, scenario, 'sync con token válido: syncDeployments NO invocado', adminSyncCalls - c3.adminSync === 0, { before: c3.adminSync, after: adminSyncCalls })
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:327: trailing whitespace.
++        check(verdicts, scenario, 'sync con token válido: cliente admin NO construido', adminClientConstructions - c3.adminCtor === 0, { before: c3.adminCtor, after: adminClientConstructions })
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:328: trailing whitespace.
++        check(verdicts, scenario, 'sync con token válido: fetch en CERO', fetchCalls.count - c3.fetch === 0, { before: c3.fetch, after: fetchCalls.count })
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:329: trailing whitespace.
++      } finally {
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:330: trailing whitespace.
++        delete process.env.AICF_POOL_MUTATION_AUTH
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:331: trailing whitespace.
++      }
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:332: trailing whitespace.
++      if (verdicts.length === before) verdicts.push({ scenario, ok: true })
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:333: trailing whitespace.
++    }
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:334: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:335: trailing whitespace.
++    // -------------------------------------------------------------------------
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:336: trailing whitespace.
++    // T3c — el 400 'No configured providers' se conserva para write=false.
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:337: trailing whitespace.
++    // -------------------------------------------------------------------------
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:338: trailing whitespace.
++    {
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:339: trailing whitespace.
++      const scenario = 'T3c-400-no-providers-preserved'
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:340: trailing whitespace.
++      const before = verdicts.length
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:341: trailing whitespace.
++      setConfiguredProviders(false)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:342: trailing whitespace.
++      const c = counters()
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:343: trailing whitespace.
++      const { status, body } = await post({ write: false })
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:344: trailing whitespace.
++      check(verdicts, scenario, 'HTTP 400 (gate conservado)', status === 400, status)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:345: trailing whitespace.
++      check(verdicts, scenario, "mensaje exacto 'No configured providers'", body.error === 'No configured providers', body)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:346: trailing whitespace.
++      check(verdicts, scenario, 'ok === false', body.ok === false, body)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:347: trailing whitespace.
++      assertZeroSideEffects(verdicts, scenario, c)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:348: trailing whitespace.
++      setConfiguredProviders(true)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:349: trailing whitespace.
++      if (verdicts.length === before) verdicts.push({ scenario, ok: true })
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:350: trailing whitespace.
++    }
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:351: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:352: trailing whitespace.
++    // -------------------------------------------------------------------------
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:353: trailing whitespace.
++    // T4 — parámetro ausente o falsy conserva la semántica previa (200 dry-run,
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:354: trailing whitespace.
++    // nunca 409): {}, {useDiscovery:false}, {write:null}, {write:0}.
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:355: trailing whitespace.
++    // -------------------------------------------------------------------------
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:356: trailing whitespace.
++    {
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:357: trailing whitespace.
++      const scenario = 'T4-param-absent-and-falsy-preserved'
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:358: trailing whitespace.
++      const before = verdicts.length
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:359: trailing whitespace.
++      for (const bodyValue of [{}, { useDiscovery: false }, { write: null }, { write: 0 }, { write: false, useDiscovery: true }] as unknown[]) {
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:360: trailing whitespace.
++        const c = counters()
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:361: trailing whitespace.
++        const { status, body } = await post(bodyValue)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:362: trailing whitespace.
++        check(verdicts, scenario, `HTTP 200 (semántica previa) para ${JSON.stringify(bodyValue)}`, status === 200, status)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:363: trailing whitespace.
++        check(verdicts, scenario, 'ok === true', body.ok === true, body)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:364: trailing whitespace.
++        check(verdicts, scenario, 'sin clave written', !('written' in body), body)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:365: trailing whitespace.
++        check(verdicts, scenario, 'writeRoutingYamlToDisk en CERO', writeYamlCalls - c.write === 0, { before: c.write, after: writeYamlCalls })
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:366: trailing whitespace.
++      }
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:367: trailing whitespace.
++      if (verdicts.length === before) verdicts.push({ scenario, ok: true })
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:368: trailing whitespace.
++    }
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:369: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:370: trailing whitespace.
++    // -------------------------------------------------------------------------
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:371: trailing whitespace.
++    // T5 — sin bypass de autenticación y sin capacidades adicionales:
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:372: trailing whitespace.
++    //   - headers (Authorization / X-Confirm-Inference / X-Admin-Override) NO
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:373: trailing whitespace.
++    //     evaden el guard (el guard no es autenticación y no depende de ella);
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:374: trailing whitespace.
++    //   - write=false sin credenciales se comporta igual que antes (el guard
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:375: trailing whitespace.
++    //     no añade ningún gate de autenticación);
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:376: trailing whitespace.
++    //   - el cuerpo 409 solo porta {ok, code, error}: no otorga nada.
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:377: trailing whitespace.
++    // -------------------------------------------------------------------------
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:378: trailing whitespace.
++    {
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:379: trailing whitespace.
++      const scenario = 'T5-no-bypass-no-extra-capabilities'
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:380: trailing whitespace.
++      const before = verdicts.length
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:381: trailing whitespace.
++      const c = counters()
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:382: trailing whitespace.
++      const { status: s1, body: b1 } = await post({ write: true }, { Authorization: 'Bearer admin-token', 'X-Confirm-Inference': 'true', 'X-Admin-Override': 'true' })
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:383: trailing whitespace.
++      check(verdicts, scenario, 'headers NO evaden el guard → 409', s1 === 409, s1)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:384: trailing whitespace.
++      check(verdicts, scenario, `code estable '${CODE}'`, b1.code === CODE, b1)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:385: trailing whitespace.
++      const { status: s2, body: b2 } = await post({ write: true })
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:386: trailing whitespace.
++      check(verdicts, scenario, 'sin headers → mismo 409 (guard independiente de credenciales)', s2 === 409 && b2.code === CODE, { s2, code: b2.code })
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:387: trailing whitespace.
++      const allowed409Keys = new Set(['ok', 'code', 'error'])
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:388: trailing whitespace.
++      const extraKeys = Object.keys(b2).filter(k => !allowed409Keys.has(k))
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:389: trailing whitespace.
++      check(verdicts, scenario, 'el cuerpo 409 solo porta {ok, code, error} (no otorga capacidades)', extraKeys.length === 0, extraKeys)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:390: trailing whitespace.
++      const { status: s3, body: b3 } = await post({ write: false })
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:391: trailing whitespace.
++      check(verdicts, scenario, 'write=false sin credenciales → 200 (sin gate nuevo)', s3 === 200 && b3.ok === true, { s3, ok: b3.ok })
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:392: trailing whitespace.
++      assertZeroSideEffects(verdicts, scenario, c)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:393: trailing whitespace.
++      if (verdicts.length === before) verdicts.push({ scenario, ok: true })
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:394: trailing whitespace.
++    }
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:395: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:396: trailing whitespace.
++    // -------------------------------------------------------------------------
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:397: trailing whitespace.
++    // GLOBAL — en TODO el proceso hijo: la ruta de escritura JAMÁS se ejecutó,
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:398: trailing whitespace.
++    // litellm-config.yaml quedó byte-idéntico y no se creó ningún backup.
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:399: trailing whitespace.
++    // -------------------------------------------------------------------------
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:400: trailing whitespace.
++    {
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:401: trailing whitespace.
++      const scenario = 'GLOBAL-zero-write-path-and-yaml-intact'
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:402: trailing whitespace.
++      const before = verdicts.length
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:403: trailing whitespace.
++      check(verdicts, scenario, 'writeRoutingYamlToDisk invocada 0 veces en TODA la suite', writeYamlCalls === 0, { calls: writeYamlCalls, args: writeYamlArgs })
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:404: trailing whitespace.
++      check(verdicts, scenario, 'NINGÚN fetch en todo el proceso hijo (US$0, cero red)', fetchCalls.count === 0, fetchCalls.urls)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:405: trailing whitespace.
++      const yamlAfter = fs.readFileSync(YAML_PATH, 'utf-8')
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:406: trailing whitespace.
++      check(verdicts, scenario, 'litellm-config.yaml byte-idéntico tras todas las peticiones', yamlAfter === yamlBefore)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:407: trailing whitespace.
++      const backupsAfter = fs.readdirSync(process.cwd()).filter(f => f.startsWith('litellm-config.yaml.backup-'))
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:408: trailing whitespace.
++      check(verdicts, scenario, 'sin archivos backup nuevos', backupsAfter.length === backupsBefore.length, { before: backupsBefore, after: backupsAfter })
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:409: trailing whitespace.
++      if (verdicts.length === before) verdicts.push({ scenario, ok: true })
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:410: trailing whitespace.
++    }
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:411: trailing whitespace.
++  } finally {
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:412: trailing whitespace.
++    globalThis.fetch = originalFetch
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:413: trailing whitespace.
++    // Defensive restore: if a write slipped past the mocks, revert it so the
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:414: trailing whitespace.
++    // working tree stays pristine even on regression.
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:415: trailing whitespace.
++    try {
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:416: trailing whitespace.
++      const yamlNow = fs.readFileSync(YAML_PATH, 'utf-8')
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:417: trailing whitespace.
++      if (yamlNow !== yamlBefore) fs.writeFileSync(YAML_PATH, yamlBefore, 'utf-8')
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:418: trailing whitespace.
++    } catch {}
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:419: trailing whitespace.
++  }
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:420: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:421: trailing whitespace.
++  fs.writeFileSync(RESULTS_PATH, JSON.stringify({ verdicts, expectedScenarioIds }, null, 2))
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:422: trailing whitespace.
++  const failed = verdicts.filter(v => !v.ok)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:423: trailing whitespace.
++  console.log(`R28-CHILD: ${verdicts.length - failed.length}/${verdicts.length} checks OK`)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:424: trailing whitespace.
++  process.exit(failed.length > 0 ? 1 : 0)
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:425: trailing whitespace.
++}
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:426: trailing whitespace.
++
+src/app/api/providers/routing/apply/__tests__/R28-WriteGuard.child.ts:427: trailing whitespace.
++await main()
+warning: in the working copy of '.gitignore', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docker-compose.yml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/P4-FREE-ONLY-APPROVAL-CONTENIDO.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'download/README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'eslint.config.mjs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'litellm-config.yaml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/api/bff/__tests__/bff.test.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/api/course/[id]/delivery/route.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/api/generate-course/__tests__/WP1-RouteGuards.child.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/api/improve/apply/route.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/api/improve/route.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/course-studio/improve.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/course-studio/learning-design.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/course-studio/types.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lib/ai/LiteLLMAdapter.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lib/ai/ProviderDefinitions.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lib/ai/__tests__/F41-GroqIntegration.test.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lib/ai/__tests__/F46-GateC-IntentionalNull.test.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lib/ai/__tests__/P3B2-ProviderRegistration.test.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lib/ai/__tests__/WP1-FreeOnlyRoutingGuard.test.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lib/ai/free-only-approval.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lib/runtime/course/ContentGenerationService.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lib/runtime/course/CourseJobStore.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lib/runtime/course/CourseWorker.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lib/runtime/course/CurriculumPlanner.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lib/runtime/course/CurriculumPlannerFailureDiagnostics.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lib/runtime/course/ImageGenerator.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lib/runtime/course/__tests__/5ER4-TransportQuotas.test.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lib/runtime/course/__tests__/CurriculumPlannerDiagnostics.test.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lib/runtime/course/__tests__/S1-Acquisition.test.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lib/runtime/course/__tests__/WP22-FrozenProtection.test.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lib/runtime/course/__tests__/helpers/litellmRoutingContract.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lib/runtime/course/commercial/PremiumRubric16.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lib/runtime/course/commercial/__tests__/PremiumRubric16.test.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lib/runtime/course/delivery/__tests__/HTML5LearnerPackageBuilder.test.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lib/runtime/course/generate/route.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lib/runtime/course/release/__tests__/CourseReleaseService.test.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lib/runtime/course/release/__tests__/R3-ReleasesHttpApi.test.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lib/runtime/interfaces/ISecretsResolver.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lib/runtime/modules/workflow/secrets/SecretsResolver.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lib/runtime/runtime-singleton.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'upload/README.md', LF will be replaced by CRLF the next time Git touches it
+
+=== Archivos capturados ===
+[PRESENTE] src/lib/runtime/course/CourseJobStore.ts | bytes=18291 | sha256=d7ac7086901b3204f3db357cceefe63f679cd2eb975f5a3f2f0e9e2faaed3e35
+[PRESENTE] src/lib/runtime/course/__tests__/WP6-DurableJobStore.test.ts | bytes=8944 | sha256=ea5f195330adb3880d63f9ee637937a890b803d51120ebf877e798d186be3fd1
+[NO RASTREADO] src/lib/runtime/course/__tests__/WP6-DurableJobStore.test.ts - se incluye el contenido actual; no hay versiÃ³n HEAD.
+[PRESENTE] src/lib/ai/__tests__/WP4-SpendAuthorizationAndLedger.test.ts | bytes=17564 | sha256=9240dc170c046c31c3bc6a4d4cbe60e3bc22d5bc6ca31649c2bb1992b6edfed5
+[NO RASTREADO] src/lib/ai/__tests__/WP4-SpendAuthorizationAndLedger.test.ts - se incluye el contenido actual; no hay versiÃ³n HEAD.
+[PRESENTE] src/lib/runtime/modules/workflow/__tests__/SecretsResolver.test.ts | bytes=3086 | sha256=59bddc70fd59d1f6ef992a60837e22b22a55db8af995ac1bd185a3fd05568dc9
+
+NOTA DE PRIVACIDAD: el paquete incluye Ãºnicamente los cuatro archivos de cÃ³digo/test indicados, sus versiones HEAD cuando estÃ¡n rastreadas y diffs Git. No incluye .env, secretos, bases de datos, node_modules, logs generales ni archivos FROZEN.
